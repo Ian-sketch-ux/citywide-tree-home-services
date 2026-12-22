@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183b2b">
+<title>Citywide Tree & Home Services</title>
+
+<style>
+:root {
+  --green: #244b35;
+  --dark: #183326;
+  --sage: #91a58f;
+  --light: #eef0ed;
+  --text: #27332c;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* SCROLL PROGRESS */
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 100;
+  background: transparent;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #91a58f, #d0e5bd);
+  box-shadow: 0 0 10px #a9c49e;
+}
+
+/* NAVIGATION */
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 3px 12px #0002;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #a9c49e;
+}
+
+nav {
+  display: flex;
+  gap: 19px;
+  overflow-x: auto;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  white-space: nowrap;
+  position: relative;
+  padding: 5px 0;
+  transition: color .3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 2px;
+  width: 0;
+  background: #b9d4a9;
+  transition: width .35s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #c6dfb8;
+}
+
+nav a.active::after,
+nav a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  padding: 70px 8%;
+  background: #183326;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  z-index: -2;
+  background:
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800")
+    center / cover no-repeat;
+  animation: forestMove 24s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #10291ef0, #10291e65),
+    radial-gradient(ellipse at 80% 15%, #d8e8a42c, transparent 45%);
+  animation: sunlight 9s ease-in-out infinite alternate;
+}
+
+@keyframes forestMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.14); }
+}
+
+@keyframes sunlight {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+.hero-content {
+  max-width: 650px;
+  animation: heroEnter 1.3s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.eyebrow {
+  color: #c2d6b9;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  animation: heroEnter 1s .15s both;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.08;
+  margin: 15px 0;
+  animation: heroEnter 1s .3s both;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e5eae5;
+  max-width: 530px;
+  animation: heroEnter 1s .48s both;
+}
+
+.hero .button {
+  animation: heroEnter 1s .65s both;
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-block;
+  background: #527d4c;
+  color: white;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background .3s, transform .3s, box-shadow .3s;
+}
+
+.button:hover {
+  background: #3c6138;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px #0003;
+}
+
+.button:active {
+  transform: scale(.96);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 7%;
+  scroll-margin-top: 100px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+  position: relative;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: 34px;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.section-heading p {
+  color: #68736b;
+  margin-top: 5px;
+}
+
+/* SCROLL REVEALS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(3px);
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.2,.7,.2,1),
+    filter .85s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* FLOATING LEAVES */
+
+.leaf-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf {
+  position: absolute;
+  display: block;
+  color: #789b70;
+  opacity: 0;
+  font-size: 25px;
+  animation: leafDrift 12s linear infinite;
+}
+
+.leaf:nth-child(1) {
+  left: 8%;
+  animation-delay: 0s;
+  font-size: 22px;
+}
+
+.leaf:nth-child(2) {
+  left: 42%;
+  animation-delay: 4s;
+  font-size: 17px;
+}
+
+.leaf:nth-child(3) {
+  left: 82%;
+  animation-delay: 7s;
+  font-size: 27px;
+}
+
+@keyframes leafDrift {
+  0% {
+    transform: translate3d(0, 110px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .35; }
+  50% {
+    transform: translate3d(35px, 0, 0) rotate(100deg);
+    opacity: .4;
+  }
+  85% { opacity: .25; }
+  100% {
+    transform: translate3d(-25px, -230px, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--light);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.service {
+  background: white;
+  padding: 27px;
+  border-radius: 10px;
+  border: 1px solid #e1e8df;
+  border-bottom: 4px solid var(--sage);
+  box-shadow: 0 5px 16px #00000009;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(35px) scale(.96);
+  transition:
+    opacity .75s ease,
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    box-shadow .4s ease,
+    border-color .4s ease,
+    background .4s ease;
+}
+
+.service.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.service::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #527d4c, #c0d9ad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s ease;
+}
+
+.service:hover::before,
+.service.selected::before {
+  transform: scaleX(1);
+}
+
+.service:hover,
+.service.selected {
+  transform: translateY(-7px) scale(1.035);
+  box-shadow: 0 17px 35px #18332620;
+  border-color: #9bb394;
+  background: #fbfdf9;
+}
+
+.service h3 {
+  color: var(--green);
+  margin: 0 0 8px;
+  transition: color .3s ease;
+}
+
+.service p {
+  color: #657068;
+  font-size: 14px;
+  margin: 0;
+  transition: color .3s ease;
+}
+
+.service.selected p {
+  color: #405c46;
+}
+
+.service-indicator {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: #a9c49e;
+  margin-top: 15px;
+  transition: width .4s ease;
+}
+
+.service.selected .service-indicator {
+  width: 65px;
+}
+
+/* QUOTE BANNER */
+
+.quote-banner {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-banner::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid #a9c49e22;
+  border-radius: 50%;
+  top: -130px;
+  left: -70px;
+  box-shadow: 0 0 0 30px #a9c49e09, 0 0 0 60px #a9c49e06;
+}
+
+.quote-banner h2 {
+  font-size: 30px;
+  margin: 0;
+  position: relative;
+}
+
+.quote-banner p {
+  color: #d2ddd3;
+  position: relative;
+}
+
+/* OUR WORK */
+
+.work-section {
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.work-card {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 22px;
+  overflow: hidden;
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px #18332618;
+}
+
+.work-card h3 {
+  color: var(--green);
+  text-align: center;
+  margin-top: 0;
+}
+
+.photo-label {
+  font-weight: bold;
+  color: var(--green);
+  margin: 12px 0 5px;
+}
+
+.photo-placeholder {
+  background: #dce4dc;
+  min-height: 200px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: #526c56;
+  text-align: center;
+  padding: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, #ffffff70 48%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 1s ease;
+}
+
+.work-card:hover .photo-placeholder::after {
+  transform: translateX(120%);
+}
+
+/* CONTACT */
+
+.contact-section {
+  background: var(--light);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.contact-card,
+.quote-form {
+  background: white;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 5px 16px #00000009;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.contact-card:hover,
+.quote-form:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px #18332617;
+}
+
+.contact-card h3,
+.quote-form h3 {
+  color: var(--green);
+}
+
+.phone {
+  color: var(--green);
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0 15px;
+  border: 1px solid #cbd2cb;
+  border-radius: 5px;
+  font: inherit;
+  background: white;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #527d4c;
+  box-shadow: 0 0 0 3px #527d4c20;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.quote-form .button {
+  width: 100%;
+}
+
+#formMessage {
+  color: var(--green);
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: #e1e9e1;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+footer a {
+  color: #c3d9b8;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    width: 100%;
+    padding-bottom: 5px;
+    gap: 18px;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 55px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service:hover {
+    transform: none;
+  }
+}
+
+@media(max-width: 440px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .hero {
+    min-height: 460px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .service {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      CITYWIDE <span>TREE & HOME SERVICES</span>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#services">Services</a>
+      <a href="#quote">Get Free Quote Now!</a>
+      <a href="#work">Our Work!</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Professional Property Services</div>
+
+    <h1>Taking Care of Your Property, Naturally.</h1>
+
+    <p>
+      From professional tree care to landscaping and
+      home improvements, we're here to help bring your
+      outdoor property to life.
+    </p>
+
+    <a class="button" href="#quote">GET YOUR FREE QUOTE</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+
+  <div class="leaf-field" aria-hidden="true">
+    <span class="leaf">❧</span>
+    <span class="leaf">✦</span>
+    <span class="leaf">❧</span>
+  </div>
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <h2>Our Services</h2>
+      <p>Quality work. Professional service. Beautiful results.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service">
+        <h3>Tree Removal</h3>
+        <p>Professional tree removal to help keep your property safe and looking its best.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Tree Trimming</h3>
+        <p>Tree trimming and maintenance to keep your outdoor spaces looking great.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Stump Grinding & Removal</h3>
+        <p>Remove unwanted stumps and reclaim usable outdoor space.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Storm Cleanup</h3>
+        <p>Cleanup and removal of storm-damaged trees and debris.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Tree Planting</h3>
+        <p>Add new life and greenery to your property with tree planting.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Fencing</h3>
+        <p>Fencing solutions to improve your property's appearance and functionality.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Sod Installation</h3>
+        <p>Give your yard a fresh look with new sod installation.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Pergolas & Backyard Renovations</h3>
+        <p>Improve your outdoor living space with backyard upgrades.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>French Drains</h3>
+        <p>Drainage solutions designed to help manage unwanted water around your property.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+      <div class="service">
+        <h3>Land Clearing</h3>
+        <p>Clear unwanted vegetation and prepare land for its next project.</p>
+        <span class="service-indicator"></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="quote-banner reveal">
+  <h2>Ready to Improve Your Property?</h2>
+  <p>Tell us about your project and request your free quote.</p>
+  <a class="button" href="#quote">GET FREE QUOTE NOW!</a>
+</div>
+
+<section class="work-section" id="work">
+
+  <div class="leaf-field" aria-hidden="true">
+    <span class="leaf">❧</span>
+    <span class="leaf">✦</span>
+    <span class="leaf">❧</span>
+  </div>
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <h2>Our Work</h2>
+      <p>See the difference quality work can make.</p>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card reveal">
+        <h3>Project 1</h3>
+        <div class="photo-label">BEFORE</div>
+        <div class="photo-placeholder">Before photo</div>
+        <div class="photo-label">AFTER</div>
+        <div class="photo-placeholder">After photo</div>
+      </div>
+
+      <div class="work-card reveal">
+        <h3>Project 2</h3>
+        <div class="photo-label">BEFORE</div>
+        <div class="photo-placeholder">Before photo</div>
+        <div class="photo-label">AFTER</div>
+        <div class="photo-placeholder">After photo</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+
+  <div class="leaf-field" aria-hidden="true">
+    <span class="leaf">❧</span>
+    <span class="leaf">✦</span>
+    <span class="leaf">❧</span>
+  </div>
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <h2>Contact Us</h2>
+      <p>Have a question or want to discuss your next project?</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card reveal">
+        <h3>Get In Touch</h3>
+        <p>Give us a call to discuss your project.</p>
+
+        <a class="phone" href="tel:+14058190566">
+          (405) 819-0566
+        </a>
+
+        <p>Citywide Tree & Home Services</p>
+
+        <a class="button" href="#quote">REQUEST A FREE QUOTE</a>
+      </div>
+
+      <div class="quote-form reveal" id="quote">
+        <h3>Request a Free Quote</h3>
+        <p>Tell us a little about your project.</p>
+
+        <form id="quoteForm">
+
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text"
+            required placeholder="Enter your full name">
+
+          <label for="contactInfo">Phone Number or Email</label>
+          <input id="contactInfo" name="contactInfo"
+            type="text" required
+            placeholder="Your phone number or email">
+
+          <label for="address">Project Address</label>
+          <input id="address" name="address" type="text"
+            required placeholder="Address where work is needed">
+
+          <label for="service">What Service Do You Need?</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Tree Removal</option>
+            <option>Tree Trimming</option>
+            <option>Stump Grinding & Removal</option>
+            <option>Storm Cleanup</option>
+            <option>Tree Planting</option>
+            <option>Fencing</option>
+            <option>Sod Installation</option>
+            <option>Pergolas & Backyard Renovations</option>
+            <option>French Drains</option>
+            <option>Land Clearing</option>
+            <option>Other</option>
+          </select>
+
+          <label for="details">Additional Project Details (Optional)</label>
+          <textarea id="details" name="details"
+            placeholder="Tell us anything else about your project..."></textarea>
+
+          <button class="button" type="submit">
+            REQUEST FREE QUOTE
+          </button>
+
+        </form>
+
+        <p id="formMessage" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>Citywide Tree & Home Services</h3>
+  <p>Professional Property Services</p>
+  <p>
+    <a href="tel:+14058190566">(405) 819-0566</a>
+  </p>
+  <p>© 2026 Citywide Tree & Home Services</p>
+</footer>
+
+<script>
+
+/* SCROLL PROGRESS BAR */
+
+const progressBar = document.getElementById("progressBar");
+
+function updateProgress() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progressBar.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+/* REVEAL ELEMENTS ON SCROLL */
+
+const revealElements = document.querySelectorAll(".reveal, .service");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach((element, index) => {
+    if (element.classList.contains("service")) {
+      element.style.transitionDelay = (index % 3) * 110 + "ms";
+    }
+    revealObserver.observe(element);
+  });
+
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
+/* SERVICE CARD TAP INTERACTION */
+
+const serviceCards = document.querySelectorAll(".service");
+
+serviceCards.forEach(card => {
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-pressed", "false");
+
+  function toggleCard() {
+    const wasSelected = card.classList.contains("selected");
+
+    serviceCards.forEach(otherCard => {
+      otherCard.classList.remove("selected");
+      otherCard.setAttribute("aria-pressed", "false");
+    });
+
+    if (!wasSelected) {
+      card.classList.add("selected");
+      card.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  card.addEventListener("click", toggleCard);
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleCard();
+    }
+  });
+});
+
+/* ACTIVE NAVIGATION */
+
+const navLinks = document.querySelectorAll("nav a");
+
+const observedSections = [
+  document.getElementById("home"),
+  document.getElementById("services"),
+  document.getElementById("work"),
+  document.getElementById("contact"),
+  document.getElementById("quote")
+];
+
+if ("IntersectionObserver" in window) {
+
+  const navObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+
+        let activeId = entry.target.id;
+
+        if (activeId === "quote") {
+          activeId = "contact";
+        }
+
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === "#" + activeId;
+          link.classList.toggle("active", active);
+
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+      }
+    });
+
+  }, {
+    rootMargin: "-25% 0px -60% 0px"
+  });
+
+  observedSections.forEach(section => {
+    if (section) navObserver.observe(section);
+  });
+
+}
+
+/* QUOTE FORM */
+
+document.getElementById("quoteForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const contactInfo = document.getElementById("contactInfo").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const service = document.getElementById("service").value;
+    const details = document.getElementById("details").value.trim();
+
+    const message =
+      "NEW FREE QUOTE REQUEST\n\n" +
+      "Name: " + name + "\n" +
+      "Phone or Email: " + contactInfo + "\n" +
+      "Project Address: " + address + "\n" +
+      "Service Needed: " + service + "\n" +
+      "Additional Details: " + (details || "None provided");
+
+    const smsLink =
+      "sms:+14058190566?body=" + encodeURIComponent(message);
+
+    document.getElementById("formMessage").textContent =
+      "Opening your Messages app. Please review the request and tap Send to submit it.";
+
+    window.location.href = smsLink;
+
+  }
+);
+
+</script>
+
+</body>
+</html>
